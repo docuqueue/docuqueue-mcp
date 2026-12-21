@@ -9,7 +9,8 @@
       "name": "docuqueue",
       "source": "./",
       "version": "0.1.6",
-      "description": "Generate PDFs, fill forms, and manage documents using the DocuQueue API"
+      "description": "Generate PDF documents from templates and send them for e-signature — invoices, contracts, proposals, forms, and NDAs."
     }
-  ]
+  ],
+  "description": "Generate PDF documents from templates and send them for e-signature in Claude."
 }

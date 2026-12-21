@@ -1,18 +1,27 @@
 {
   "name": "docuqueue",
   "version": "0.1.6",
-  "description": "Generate PDFs, fill forms, and manage documents using the DocuQueue API. Works with Claude, ChatGPT, Cursor, and any MCP-compatible client.",
-  "author": "docuqueue",
+  "description": "Generate PDF documents from templates and send them for e-signature — invoices, contracts, proposals, forms, and NDAs.",
+  "author": {
+    "name": "DocuQueue",
+    "url": "https://docuqueue.com"
+  },
   "homepage": "https://docuqueue.com/mcp",
   "repository": "https://github.com/docuqueue/docuqueue-mcp",
-  "skills": [
-    "skills/docuqueue"
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "document-generation",
+    "invoice",
+    "contract",
+    "proposal",
+    "nda",
+    "templates",
+    "form-filling",
+    "e-signature"
   ],
-  "mcp": [
-    {
-      "name": "docuqueue",
-      "type": "remote",
-      "url": "https://docuqueue.com/mcp/v1"
-    }
-  ]
+  "skills": [
+    "./skills/docuqueue"
+  ],
+  "privacyPolicyUrl": "https://docuqueue.com/privacy"
 }

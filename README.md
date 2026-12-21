@@ -153,7 +153,13 @@ Fill and generate these popular forms directly from AI chat:
 
 ## Quick Start
 
-### Option 1: Hosted (Recommended)
+### Option 1: Claude plugin (Claude Code / Cowork)
+
+```bash
+/plugin install docuqueue --marketplace docuqueue/docuqueue-mcp
+```
+
+### Option 2: Hosted (Recommended)
 
 No installation required. Add this URL to your AI client:
 
@@ -161,7 +167,7 @@ No installation required. Add this URL to your AI client:
 https://docuqueue.com/mcp/v1
 ```
 
-### Option 2: Local Install
+### Option 3: Local Install
 
 ```bash
 # Claude Code
@@ -265,8 +271,10 @@ Add to `~/.cursor/mcp.json` or `~/.codeium/windsurf/mcp_config.json`:
 
 | Tool | Description | Annotations |
 |------|-------------|-------------|
-| `list_templates` | Browse available document designs | Read-only |
-| `create_template` | Design a new document layout | Write |
+| `list_templates` | Browse available document designs; reports `signable` and `signer_roles` | Read-only |
+| `create_template` | Design a new document layout; add `%%signature:<role>%%` for signable templates | Write |
+| `update_template` | Edit an owned template in place; re-derives signature schema | Write |
+| `delete_template` | Permanently delete an owned template and free its slot | Destructive |
 | `preview_template` | See how your document will look | Read-only |
 | `upload_docx_template` | Use your own Word document as a design | Write |
 
@@ -277,6 +285,8 @@ Add to `~/.cursor/mcp.json` or `~/.codeium/windsurf/mcp_config.json`:
 | `fill_template` | Create a document with your data | Write |
 | `get_status` | Check if your document is ready | Read-only |
 | `download_pdf` | Get your finished document | Read-only |
+| `get_research_deck` | Research a topic and generate a visual deck | Write (external) |
+| `save_deck` | Save a presentation deck and get a shareable URL | Write |
 
 ### E-Signature (hosted MCP server)
 
@@ -291,7 +301,6 @@ Add to `~/.cursor/mcp.json` or `~/.codeium/windsurf/mcp_config.json`:
 | Tool | Description | Annotations |
 |------|-------------|-------------|
 | `extract_branding` | Match your company's visual style from their website | Read-only (external) |
-| `get_branding` | View your saved style settings | Read-only |
 
 ## Comparison with Other MCP Document Servers
 
@@ -317,12 +326,15 @@ DocuQueue MCP tools include [MCP ToolAnnotations](https://modelcontextprotocol.i
 |------|----------------|-------------------|------------------|-----------------|
 | `list_templates` | `true` | `false` | `true` | `false` |
 | `create_template` | `false` | `false` | `false` | `false` |
+| `update_template` | `false` | `false` | `true` | `false` |
+| `delete_template` | `false` | `true` | `true` | `false` |
 | `preview_template` | `true` | `false` | `true` | `false` |
 | `fill_template` | `false` | `false` | `false` | `false` |
 | `get_status` | `true` | `false` | `true` | `false` |
 | `download_pdf` | `true` | `false` | `true` | `false` |
 | `extract_branding` | `true` | `false` | `true` | `true` |
-| `get_branding` | `true` | `false` | `true` | `false` |
+| `get_research_deck` | `false` | `false` | `false` | `true` |
+| `save_deck` | `false` | `false` | `false` | `false` |
 | `upload_docx_template` | `false` | `false` | `false` | `false` |
 | `send_signature_request` | `false` | `true` | `false` | `true` |
 | `get_signature_request` | `true` | `false` | `true` | `false` |
