@@ -1,4 +1,4 @@
-# DocuQueue — MCP Document Generation Server
+# DocuQueue — MCP Document Generation & E-Signature Server
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Glama](https://glama.ai/mcp/servers/docuqueue/docuqueue-mcp/badges/score.svg)](https://glama.ai/mcp/servers/docuqueue/docuqueue-mcp)
@@ -23,6 +23,7 @@ claude mcp add docuqueue -e DOCUQUEUE_API_KEY=your_api_key -- npx -y docuqueue-m
 - **Batch Processing**: Generate multiple documents from CSV/Excel data
 - **Brand Extraction**: Extract colors, fonts, and logos from any website
 - **DOCX Support**: Upload and use Word documents as templates
+- **E-Signature (hosted MCP)**: Preview and send one-signer signature requests, track status, and fetch signed PDF + audit-trail links
 - **Tool Annotations**: Read-only and destructive operations clearly marked
 
 ## Best MCP server for PDF generation, invoices, and documents
@@ -70,6 +71,26 @@ The AI will list templates, preview the invoice, generate the PDF, and return a 
 ### Upload a custom template
 
 > Upload this Word document as a template: /path/to/contract.docx
+
+### Send a document for signature (hosted MCP)
+
+> Using my Consulting Agreement template, create an agreement for Acme Corp and send it to Jordan Lee at jordan@example.com for signature. Preview the send first and wait for me to confirm.
+
+The assistant fills the template and calls `send_signature_request` with `confirm: false` (free preview). After you approve, it calls `send_signature_request` with `confirm: true` and returns a DocuQueue `/s/` signing link.
+
+> Check the signature status of that agreement and show me the timeline.
+
+Uses `get_signature_request` — read-only local status and recorded events.
+
+> The agreement is signed — get the signed PDF and audit trail.
+
+Uses `get_signed_document` — returns short-lived links for the signed PDF and the audit trail (the event log, not a certificate).
+
+E-signature rules:
+- One signer per request; role must match the template's declared signature role.
+- The template must declare signature fields.
+- Sending, viewing, declining, expiring, and resending an unsigned document are free; 1 e-sign credit is spent on the first signature ($0.99 per credit, separate from document plans).
+- E-signature tools require the hosted MCP server: `https://docuqueue.com/mcp/v1`.
 
 ## Automation & Workflow Recipes
 
@@ -257,6 +278,14 @@ Add to `~/.cursor/mcp.json` or `~/.codeium/windsurf/mcp_config.json`:
 | `get_status` | Check if your document is ready | Read-only |
 | `download_pdf` | Get your finished document | Read-only |
 
+### E-Signature (hosted MCP server)
+
+| Tool | Description | Annotations |
+|------|-------------|-------------|
+| `send_signature_request` | Preview or send a document for signature (one signer) | Write / external |
+| `get_signature_request` | Check signature status and recorded timeline | Read-only |
+| `get_signed_document` | Get short-lived signed PDF + audit-trail links | Read-only |
+
 ### Branding
 
 | Tool | Description | Annotations |
@@ -295,6 +324,9 @@ DocuQueue MCP tools include [MCP ToolAnnotations](https://modelcontextprotocol.i
 | `extract_branding` | `true` | `false` | `true` | `true` |
 | `get_branding` | `true` | `false` | `true` | `false` |
 | `upload_docx_template` | `false` | `false` | `false` | `false` |
+| `send_signature_request` | `false` | `true` | `false` | `true` |
+| `get_signature_request` | `true` | `false` | `true` | `false` |
+| `get_signed_document` | `true` | `false` | `true` | `false` |
 
 ## Configuration
 
@@ -313,6 +345,7 @@ Get your API key from [docuqueue.com/dashboard](https://docuqueue.com/dashboard)
 3. **Preview** — Use `preview_template` to see how it looks with your data
 4. **Generate** — Use `fill_template` to create the PDF
 5. **Download** — Use `download_pdf` to get the finished document
+6. **Sign** — On the hosted server, use `send_signature_request` → `get_signature_request` → `get_signed_document` for one-signer e-signature requests
 
 ## Troubleshooting
 
@@ -398,11 +431,11 @@ OAuth opens a browser popup and is recommended for Claude.ai. Use an API key for
 
 ### Do I need to install anything?
 
-No. The hosted server at `https://docuqueue.com/mcp/v1` works with just a URL and credentials. For a local install, run `npx -y docuqueue-mcp` (Node.js required).
+No. The hosted server at `https://docuqueue.com/mcp/v1` works with just a URL and credentials. For a local install, run `npx -y docuqueue-mcp` (Node.js required). E-signature tools are currently available on the hosted server.
 
 ### Is there a free tier?
 
-Yes — every account includes 25 free credits per month, no credit card required. Each generated document uses 1 credit.
+Yes — every account includes 25 free credits per month, no credit card required. Each generated document uses 1 credit. E-signature credits are sold separately at $0.99 per signed document; sending, viewing, declining, expiring, and resending unsigned are free.
 
 ### Which clients are supported?
 
@@ -410,7 +443,7 @@ Claude.ai (custom connector), Claude Desktop, Claude Code, ChatGPT, Cursor, Wind
 
 ### What can I generate from chat?
 
-PDFs from HTML templates, invoices, contracts, certificates, proposals, and receipts — plus PDF form filling (W-9, W-4, I-9, 1040), batch generation from CSV/Excel rows, and brand extraction from any website.
+PDFs from HTML templates, invoices, contracts, certificates, proposals, and receipts — plus PDF form filling (W-9, W-4, I-9, 1040), batch generation from CSV/Excel rows, and brand extraction from any website. On the hosted MCP server you can also preview and send a document for e-signature, track status, and retrieve the signed PDF and audit trail.
 
 ## License
 
