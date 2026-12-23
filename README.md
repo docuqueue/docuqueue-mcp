@@ -35,7 +35,11 @@ The same document workflow runs in Slack without switching tabs. Mention `@DocuQ
   <img src="slack-example.png" alt="DocuQueue in Slack: a thread request for an invoice returns a preview and delivered document with share view link and send for signature" width="720">
 </p>
 
-Try it in Slack: **@DocuQueue Create an invoice for Acme Corp — 3 widgets at $50 each, 10% tax, due in 14 days.** Reply `GENERATE` to deliver. Use `/dq` to browse templates or `/dq fill <template>` to prefill fields.
+**Try it in Slack**
+
+> **@DocuQueue** Create an invoice for Acme Corp — 3 widgets at $50 each, 10% tax, due in 14 days.
+
+DocuQueue posts a preview in the thread. Reply `GENERATE` to deliver the document and share link for acceptance or e-signature. Use `/dq` to browse templates or `/dq fill <template>` to prefill fields.
 
 [Add DocuQueue for Slack →](https://docuqueue.com/slack)
 
