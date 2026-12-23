@@ -24,7 +24,20 @@ claude mcp add docuqueue -e DOCUQUEUE_API_KEY=your_api_key -- npx -y docuqueue-m
 - **Brand Extraction**: Extract colors, fonts, and logos from any website
 - **DOCX Support**: Upload and use Word documents as templates
 - **E-Signature (hosted MCP)**: Preview and send one-signer signature requests, track status, and fetch signed PDF + audit-trail links
+- **Slack app**: Turn a Slack thread into a finished document, review the preview, and share for acceptance or e-signature
 - **Tool Annotations**: Read-only and destructive operations clearly marked
+
+## DocuQueue in Slack
+
+The same document workflow runs in Slack without switching tabs. Mention `@DocuQueue` in a thread or DM, review the preview, then reply `GENERATE` to deliver the document and share link for acceptance or e-signature.
+
+<p align="center">
+  <img src="slack-example.png" alt="DocuQueue in Slack: a thread request for an invoice returns a preview and delivered document with share view link and send for signature" width="720">
+</p>
+
+Try it in Slack: **@DocuQueue Create an invoice for Acme Corp — 3 widgets at $50 each, 10% tax, due in 14 days.** Reply `GENERATE` to deliver. Use `/dq` to browse templates or `/dq fill <template>` to prefill fields.
+
+[Add DocuQueue for Slack →](https://docuqueue.com/slack)
 
 ## Best MCP server for PDF generation, invoices, and documents
 
@@ -457,6 +470,10 @@ Claude.ai (custom connector), Claude Desktop, Claude Code, ChatGPT, Cursor, Wind
 
 PDFs from HTML templates, invoices, contracts, certificates, proposals, and receipts — plus PDF form filling (W-9, W-4, I-9, 1040), batch generation from CSV/Excel rows, and brand extraction from any website. On the hosted MCP server you can also preview and send a document for e-signature, track status, and retrieve the signed PDF and audit trail.
 
+### Does DocuQueue work in Slack?
+
+Yes. Mention `@DocuQueue` in a Slack thread or DM with the document details, review the preview, and reply `GENERATE` to deliver the document and share link for acceptance or e-signature. See [DocuQueue for Slack](https://docuqueue.com/slack).
+
 ## License
 
 MIT
@@ -465,6 +482,7 @@ MIT
 
 - Website: [docuqueue.com](https://docuqueue.com)
 - MCP page: [docuqueue.com/mcp](https://docuqueue.com/mcp)
+- Slack: [docuqueue.com/slack](https://docuqueue.com/slack)
 - API docs: [docuqueue.com/redoc](https://docuqueue.com/redoc)
 - GitHub: [github.com/docuqueue/docuqueue-mcp](https://github.com/docuqueue/docuqueue-mcp)
 - Issues: [github.com/docuqueue/docuqueue-mcp/issues](https://github.com/docuqueue/docuqueue-mcp/issues)
