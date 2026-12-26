@@ -7,7 +7,7 @@ export const ErrorMessages = {
   // Template errors
   TEMPLATE_NOT_FOUND: (id: string) => `Template "${id}" not found.`,
   TEMPLATE_INVALID_SYNTAX: (line?: number) => 
-    line ? `Template has invalid syntax at line ${line}. Check your template markup.` 
+    line ? `Template has invalid syntax at line ${line}. Check your template markup.`
          : 'Template has invalid syntax. Check your template markup.',
   TEMPLATE_NAME_CONFLICT: (name: string) => 
     `A template named "${name}" already exists. Rename or overwrite?`,
@@ -41,7 +41,27 @@ export function getErrorMessage(error: unknown): string {
       return ErrorMessages.API_UNAVAILABLE;
     }
     
-    if (message.includes('401') || message.includes('403')) {
+    // The API sends the human-readable reason in a JSON "detail" field
+    // (e.g. "Template limit reached (1/1 on Free plan). Upgrade to create
+    // more."). Surface it verbatim — it is always more accurate than a
+    // generic guess about the key.
+    const detail = message.match(/"detail"\s*:\s*"([^"]+)"/)?.[1];
+    if (detail) {
+      // 401 = genuinely about credentials; keep the friendly key message.
+      if (message.includes('401')) {
+        return ErrorMessages.AUTH_FAILURE;
+      }
+      return detail;
+    }
+    
+    if (message.includes('401')) {
+      return ErrorMessages.AUTH_FAILURE;
+    }
+    
+    // 403 without a parseable detail: usually authorization-by-plan
+    // (free-tier limits), not a bad key. Only blame the key when the
+    // server gave us nothing better to go on.
+    if (message.includes('403')) {
       return ErrorMessages.AUTH_FAILURE;
     }
     
